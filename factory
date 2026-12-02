@@ -1,0 +1,62 @@
+import java.util.TreeSet;
+import java.util.Collections;
+
+class Persona implements Comparable<Persona> {
+
+    private int id;
+    private String nombre;
+
+    public Persona(int id, String nombre) {
+        this.id = id;
+        this.nombre = nombre;
+    }
+
+    public int compareTo(Persona persona) {
+        return Integer.compare(this.id, persona.id);
+    }
+
+    public String toString() {
+        return id + " - " + nombre;
+    }
+}
+
+class PersonaFactory {
+
+    private String orden;
+
+    public PersonaFactory(String orden) {
+        this.orden = orden;
+    }
+
+    public TreeSet<Persona> crear() {
+
+        if (orden.equals("asc")) {
+            return new TreeSet<Persona>();
+        } else if (orden.equals("desc")) {
+            return new TreeSet<Persona>(
+                Collections.reverseOrder());
+        } else {
+            throw new IllegalArgumentException("Orden no valido");
+        }
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        PersonaFactory factory = new PersonaFactory("asc");
+
+        TreeSet<Persona> personas = factory.crear();
+
+        personas.add(new Persona(4, "Jorge"));
+        personas.add(new Persona(2, "Mario"));
+        personas.add(new Persona(5, "Perla"));
+        personas.add(new Persona(1, "Andrea"));
+        personas.add(new Persona(3, "Carla"));
+
+        for (Persona persona : personas) {
+            System.out.println(persona);
+        }
+    }
+}
